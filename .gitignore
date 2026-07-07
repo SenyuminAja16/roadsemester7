@@ -1,0 +1,19 @@
+# Roadmap & materi privat skripsi — JANGAN diunggah
+road map/
+roadmap/
+
+# Hasil crawling (konten berita mentah) — jangan dipublikasikan
+crawler/output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+*.swp
