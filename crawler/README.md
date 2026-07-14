@@ -1,28 +1,28 @@
 # Crawler Berita Bencana
 
-Kumpulan notebook untuk mengumpulkan berita bencana dari portal berita online
-Indonesia, sebagai bahan **dataset multimodal (teks + gambar)** untuk penelitian
-klasifikasi tingkat keparahan bencana.
+Notebook untuk mengumpulkan berita bencana dari portal berita online Indonesia,
+sebagai bahan **dataset multimodal (teks + gambar)** untuk penelitian klasifikasi
+tingkat keparahan bencana.
 
-## Arsitektur
+## Pendekatan: Arsip via Pencarian
 
-Setiap crawler bekerja dalam **2 tahap**:
+Alih-alih RSS (yang hanya memuat ~100 berita terbaru), crawler ini menelusuri
+**halaman pencarian** portal untuk mengambil berita bencana **lampau** dalam
+jumlah besar. Makin dalam halaman pencarian ditelusuri → makin lama beritanya.
 
-1. **RSS** — membaca feed portal untuk mendapat daftar link + tanggal terbit + gambar.
-2. **Artikel** — membuka tiap link untuk mengambil isi teks penuh, `og:image`, dan metadata.
+Alur tiap crawler:
 
-Hasil difilter dengan kata kunci bencana (banjir, gempa, longsor, kebakaran, dll)
-dan disimpan ke `output/` sebagai CSV & JSONL.
+1. **Pencarian** — untuk tiap kata kunci (banjir, gempa, longsor, dll), telusuri
+   halaman 1..N hasil pencarian → kumpulkan link artikel + tanggal.
+2. **Artikel** — buka tiap link, ambil isi teks penuh, `og:image`, dan metadata.
+3. **Filter** — hanya simpan artikel yang isinya benar-benar soal bencana.
+4. **Simpan** — append + dedup by URL (aman dijalankan berkali-kali).
 
-## Notebook yang tersedia
+## Notebook
 
-| Notebook | Portal | Status izin (robots.txt) |
-|----------|--------|--------------------------|
-| `kumparan_crawler.ipynb` | Kumparan | 🟢 eksplisit mengizinkan bot AI |
-| `cnn_crawler.ipynb` | CNN Indonesia | 🟢 mengizinkan akses umum |
-| `detik_crawler.ipynb` | Detik | 🟢 mengizinkan akses umum |
-| `liputan6_crawler.ipynb` | Liputan6 | 🟢 mengizinkan akses umum |
-| `antara_crawler.ipynb` | Antara News | ⚠️ butuh izin tertulis untuk keperluan AI |
+| Notebook | Portal | Metode |
+|----------|--------|--------|
+| `detik_arsip_crawler.ipynb` | Detik | pencarian / arsip |
 
 ## Kebutuhan
 
@@ -32,11 +32,23 @@ dan disimpan ke `output/` sebagai CSV & JSONL.
 ## Cara pakai
 
 Buka notebook di Jupyter / VS Code, lalu jalankan sel dari atas ke bawah.
-Ubah jumlah artikel pada sel `crawl(maksimum=10, delay=1.5)`.
+Atur volume pada sel `crawl_arsip(maksimum=..., halaman_per_kata=...)`:
+
+- `halaman_per_kata` — kedalaman telusur (besar = gali lebih ke masa lampau)
+- `maksimum` — batas total artikel yang diambil
+- `KEYWORDS_CARI` — daftar kata kunci pencarian
+
+Hasil tersimpan di `output/` sebagai CSV & JSONL (folder ini diabaikan git).
 
 ## Catatan etika
 
-- Crawler memakai **User-Agent jujur** berisi kontak, bukan menyamar sebagai browser.
+- Memakai **User-Agent jujur** berisi kontak, bukan menyamar sebagai browser.
 - Menghormati `robots.txt` dan memberi jeda antar-request (rate limiting).
 - Untuk portal yang melarang crawling AI (mis. Antara, Kompas), mintalah izin
   terlebih dahulu atau gunakan sumber yang mengizinkan.
+
+## Catatan kualitas
+
+Filter berbasis kata kunci belum sempurna — artikel yang sekadar *menyebut* kata
+bencana bisa ikut tertangkap. Output ini adalah **dataset kandidat** yang masih
+perlu pelabelan/penyaringan (manual atau oleh model klasifikasi).

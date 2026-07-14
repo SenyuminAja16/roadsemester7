@@ -10,6 +10,11 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Virtual environment (spesifik komputer, jangan diunggah)
+.venv/
+venv/
+env/
+
 # Jupyter
 .ipynb_checkpoints/
 
