@@ -4,6 +4,7 @@ roadmap/
 
 # Hasil crawling (konten berita mentah) — jangan dipublikasikan
 crawler/output/
+crawler/arsip/
 
 # Python
 __pycache__/
