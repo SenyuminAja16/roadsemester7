@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: skripsi
+Version: 0.1.0
+Summary: Detik disaster archive and impact extraction for skripsi
+Requires-Python: >=3.11
+Requires-Dist: transformers[sentencepiece]>=4.40.0
+Requires-Dist: sentencepiece>=0.1.99
+Requires-Dist: accelerate>=0.20.0
+Requires-Dist: torch>=2.0.0
+Provides-Extra: gpu
+Requires-Dist: torchvision>=0.15.0; extra == "gpu"
+Requires-Dist: torchaudio>=2.0.0; extra == "gpu"

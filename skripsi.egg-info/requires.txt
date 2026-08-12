@@ -1,0 +1,8 @@
+transformers[sentencepiece]>=4.40.0
+sentencepiece>=0.1.99
+accelerate>=0.20.0
+torch>=2.0.0
+
+[gpu]
+torchvision>=0.15.0
+torchaudio>=2.0.0

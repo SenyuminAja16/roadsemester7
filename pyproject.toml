@@ -1,0 +1,21 @@
+[project]
+name = "skripsi"
+version = "0.1.0"
+description = "Detik disaster archive and impact extraction for skripsi"
+requires-python = ">=3.11"
+dependencies = [
+    "transformers[sentencepiece]>=4.40.0",
+    "sentencepiece>=0.1.99",
+    "accelerate>=0.20.0",
+    "torch>=2.0.0"
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torchvision>=0.15.0",
+    "torchaudio>=2.0.0"
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

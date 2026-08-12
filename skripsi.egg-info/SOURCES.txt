@@ -1,0 +1,10 @@
+pyproject.toml
+crawler/scripts/abstractive_dampak.py
+crawler/scripts/extract_dampak_from_text.py
+crawler/scripts/extract_dampak_summary.py
+crawler/scripts/keep_only_dampak.py
+skripsi.egg-info/PKG-INFO
+skripsi.egg-info/SOURCES.txt
+skripsi.egg-info/dependency_links.txt
+skripsi.egg-info/requires.txt
+skripsi.egg-info/top_level.txt
