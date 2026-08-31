@@ -2,6 +2,9 @@
 road map/
 roadmap/
 
+# Bahan bimbingan (evaluasi sampel, dsb) — kerja lokal, bukan bagian repo
+crawler/evaluasi/
+
 # Hasil crawling (konten berita mentah) — jangan dipublikasikan
 crawler/output/
 crawler/arsip/
